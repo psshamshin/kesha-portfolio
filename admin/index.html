@@ -10,11 +10,29 @@ dialog{border:none;border-radius:20px;max-width:min(490px,94vw);padding:24px}dia
 @media(max-width:650px){header{gap:6px;padding:10px}strong{width:100%;font-size:18px}button,.file{padding:10px 12px;font-size:14px}nav{gap:5px}main{padding-top:18px}#tiles{grid-template-columns:1fr}article img{max-height:42svh;object-fit:contain;background:#eee}}
 #auth{width:min(410px,92vw);padding:32px}#auth::backdrop{background:#f2f3fa}#login button{width:100%}#login input{margin-bottom:18px}
 nav{display:grid;grid-template-columns:1fr 1fr 1.6fr;background:#e6e6e8;border-radius:20px;padding:5px;gap:4px}nav button{background:transparent;box-shadow:none;border-radius:16px;height:100%;padding:12px 4px}nav button.active{background:var(--blue)}@media(max-width:500px){header button{font-size:13px;padding:10px 8px}nav button{font-size:13px}}
+
+#tiles article{position:relative}
+.shot{position:relative;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.shot img{pointer-events:none}
+.grip{position:absolute;top:6px;left:6px;height:44px;width:44px;border-radius:13px;background:#fff;color:#191919;display:grid;place-items:center;touch-action:none;font-size:26px;box-shadow:0 2px 8px #0002}
+#tiles.compact{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
+#tiles.compact article{padding:7px;border-radius:14px}
+#tiles.compact article>:not(.shot,b){display:none}
+#tiles.compact img{margin:0 0 4px;object-fit:cover}
+#tiles.compact b{font-size:12px;padding-left:4px}
+#tiles.compact .shot{touch-action:none}
+#sort[aria-pressed=true]{background:#161616;color:white}
+.dragging{user-select:none;cursor:grabbing;overscroll-behavior:none}
+.dragging .shot{cursor:grabbing}
+.source .shot{opacity:.3}
+.target{outline:3px solid var(--blue);background:#e8edff}
+.floatPhoto{position:fixed;pointer-events:none;width:94px;height:116px;object-fit:cover;z-index:10;box-shadow:0 8px 32px #0004;border-radius:10px;border:3px solid white;transform:translate(-50%,-74%) rotate(5deg)}
+@media(max-width:650px){#tiles.compact{grid-template-columns:repeat(3,1fr);gap:6px}#tiles.compact article{padding:4px}#tiles.compact b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tiles.compact .grip{display:none}}
 </style>
 <header><strong><span>✺</span> Редактор портфолио</strong><button id="preview">Предпросмотр</button><button id="publish" class="primary">Опубликовать</button><button id="logout">Выйти</button></header>
 <main inert><nav><button data-tab="0">Карусель</button><button data-tab="2">Тексты</button><button data-tab="1">Галерея портфолио</button></nav>
 <h1></h1><p id="hint"></p>
-<div class="row"><button id="add" class="primary">Добавить фото</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
+<div class="row"><button id="add" class="primary">Добавить фото</button><button id="sort" aria-pressed="false">Компактный вид</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
 <p id="msg" role="status">Загружаем портфолио…</p>
 <div id="fields"></div><div id="tiles"></div></main>
 <dialog id="view"><button id="back">Вернуться в редактор</button><iframe title="Предпросмотр портфолио"></iframe></dialog>

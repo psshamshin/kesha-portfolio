@@ -61,13 +61,18 @@ function move(id,delta){
  const i=positions.findIndex(k=>(tab?a[k].src:a[k])===id)
  const x=positions[i],y=positions[i+delta]
  if(y===undefined)return
- ;[a[x],a[y]]=[a[y],a[x]]
+ const visible=positions.map(k=>a[k])
+ visible.splice(i+delta,0,visible.splice(i,1)[0])
+ positions.forEach((k,n)=>a[k]=visible[n])
  change();render()
  $('#tiles').children[i+delta].scrollIntoView({block:'nearest'})
 }
 function tile(p,i,total){
  const a=el('article',$('#tiles')),id=p.src
- const img=el('img',a);img.loading='lazy';img.src=uploads.get(id)?.url||photoURL(id);img.alt=p.alt
+ const shot=el('div',a);shot.className='shot'
+ const img=el('img',shot);img.loading='lazy';img.src=uploads.get(id)?.url||photoURL(id);img.alt=p.alt
+ const grip=el('span',shot,'⠿');grip.className='grip';grip.title='Перетащить фотографию'
+ shot.onpointerdown=e=>beginDrag(e,shot,img,id,i)
  el('b',a,(i+1)+' / '+total+(!tab&&i<5?(i===2?' · Центр':' · Обложка'):''))
  const desc=el('input',a);desc.value=p.alt;desc.setAttribute('aria-label','Описание фото');desc.oninput=()=>{p.alt=desc.value;change()}
  const cat=el('select',a);cat.setAttribute('aria-label','Категория')
@@ -102,9 +107,9 @@ function tile(p,i,total){
 function render(){
  document.querySelectorAll('nav button').forEach(b=>{const i=Number(b.dataset.tab);b.classList.toggle('active',i===tab);b.onclick=()=>{tab=i;render()}})
  $('#fields').replaceChildren();$('#tiles').replaceChildren();$('#msg').textContent=''
- $('#add').hidden=tab===2
+ $('#sort').hidden=$('#add').hidden=tab===2
  $('h1').textContent=['Карусель','Галерея портфолио','Тексты и контакты'][tab]
- $('#hint').textContent=['Первые пять снимков видны при открытии сайта. Третий — в центре. Остальные участвуют в перемешивании.','Меняйте порядок и категорию снимков. Галочка добавляет фото в карусель. Кнопка «Убрать» снимает его только с галереи.','Все поля обязательны. Проверьте длинные надписи в предпросмотре.'][tab]
+ $('#hint').textContent=['Перетаскивайте фото за ⠿ или прямо за снимок в компактном виде. Первые пять видны на главной, третий — в центре. Перемешиваются только кадры этой вкладки.','Тяните за ⠿ или за фото в компактном виде. Порядок галереи не влияет на карусель. Отметьте «В карусели», чтобы добавить туда снимок.','Все поля обязательны. Проверьте длинные надписи в предпросмотре.'][tab]
  if(tab===2){
   data.text.forEach((value,i)=>{
    const long=i===14||i===15
@@ -201,4 +206,62 @@ $('#publish').onclick=async()=>{
   const link=el('a',$('#msg'),'Открыть сайт');link.href='../';link.target='_blank'
  }catch(e){$('#msg').textContent=e.message;if(session)alert(e.message)}
  finally{busy=false;$('main').inert=false;$('header').inert=false;$('#publish').textContent='Опубликовать'}
+}
+
+const tiles=$('#tiles')
+$('#sort').onclick=()=>{
+ const compact=tiles.classList.toggle('compact')
+ $('#sort').setAttribute('aria-pressed',String(compact))
+ $('#sort').textContent=compact?'Подробный вид':'Компактный вид'
+}
+let dragging=false
+function beginDrag(e,shot,img,id,from){
+ if(dragging||!e.isPrimary||e.button!==0)return
+ if(e.pointerType==='touch'&&!tiles.classList.contains('compact')&&!e.target.closest('.grip'))return
+ e.preventDefault()
+ dragging=true
+ const pid=e.pointerId,source=shot.parentElement
+ shot.setPointerCapture(pid)
+ let x=e.clientX,y=e.clientY,ghost,target,frame
+ function update(){
+  const top=$('header').getBoundingClientRect().bottom
+  const speed=y<top+60?-Math.min(18,(top+60-y)/3):Math.min(18,Math.max(0,(y-innerHeight+75)/3))
+  if(speed)window.scrollBy(0,speed)
+  const hit=document.elementFromPoint(x,y)?.closest('#tiles article')
+  if(target!==hit){
+   target?.classList.remove('target')
+   target=hit
+   if(target!==source)target?.classList.add('target')
+  }
+ }
+ function tick(){update();frame=requestAnimationFrame(tick)}
+ function track(ev){
+  if(ev.pointerId!==pid)return
+  x=ev.clientX;y=ev.clientY
+  if(!ghost){
+   if(Math.hypot(x-e.clientX,y-e.clientY)<5)return
+   ghost=img.cloneNode();ghost.loading='eager';ghost.className='floatPhoto'
+   document.body.append(ghost);document.body.classList.add('dragging')
+   source.classList.add('source');tick()
+  }
+  ghost.style.left=x+'px';ghost.style.top=y+'px'
+ }
+ function finish(ev){
+  if(ev.pointerId!==undefined&&ev.pointerId!==pid)return
+  if(ev.type==='pointerup'&&ghost){x=ev.clientX;y=ev.clientY;update()}
+  cancelAnimationFrame(frame)
+  const to=Array.from(tiles.children).indexOf(target)
+  shot.onpointermove=shot.onpointerup=shot.onpointercancel=shot.onlostpointercapture=null
+  window.removeEventListener('keydown',escape)
+  window.removeEventListener('blur',finish)
+  if(shot.hasPointerCapture(pid))shot.releasePointerCapture(pid)
+  ghost?.remove();source.classList.remove('source');target?.classList.remove('target')
+  document.body.classList.remove('dragging');dragging=false
+  if(ev.type==='pointerup'&&to>=0&&to!==from)move(id,to-from)
+ }
+ function escape(ev){if(ev.key==='Escape')finish(ev)}
+ shot.onpointermove=track
+ shot.onpointerup=shot.onpointercancel=shot.onlostpointercapture=finish
+ window.addEventListener('keydown',escape)
+ window.addEventListener('blur',finish)
 }
