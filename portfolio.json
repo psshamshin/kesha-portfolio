@@ -1,0 +1,277 @@
+{
+  "text": [
+    "Кеша — фотограф",
+    "Кеша",
+    "Работы",
+    "Обо мне",
+    "Связаться",
+    "Portfolio",
+    "Фотограф",
+    "Перемешать",
+    "© 2026",
+    "Избранное",
+    "Все",
+    "Портреты",
+    "Предметная съёмка",
+    "Обо мне",
+    "Я Кеша, фотограф. Снимаю портреты и занимаюсь предметной фотографией.",
+    "Чтобы договориться о съёмке, напишите, что вы задумали и когда хотите встретиться.",
+    "https://www.instagram.com/ffft183?gwpx=MTk0amtiZ25hb203dg==",
+    "https://t.me/ffft183",
+    "kesapozitivus@gmail.com",
+    "Instagram",
+    "Telegram",
+    "Закрыть ×",
+    "Назад",
+    "Далее"
+  ],
+  "photos": [
+    {
+      "src": "0.jpg",
+      "alt": "В синем свете",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "1.jpg",
+      "alt": "Портрет у окна",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "26.jpg",
+      "alt": "Портрет в кожаной куртке",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "3.jpg",
+      "alt": "Чёрно-белый портрет",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "4.jpg",
+      "alt": "Среди листвы",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "5.jpg",
+      "alt": "Бокал",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "6.jpg",
+      "alt": "В отражениях",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "7.jpg",
+      "alt": "Натюрморт в сетке",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "8.jpg",
+      "alt": "В воде",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "9.jpg",
+      "alt": "Флакон и отражения",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "10.jpg",
+      "alt": "Студийный портрет",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "11.jpg",
+      "alt": "Стекло в лучах света",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "12.jpg",
+      "alt": "Портрет в очках",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "13.jpg",
+      "alt": "Косметика на розовом фоне",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "14.jpg",
+      "alt": "Розовый портрет",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "15.jpg",
+      "alt": "Портрет в чёрном",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "16.jpg",
+      "alt": "Силуэт",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "17.jpg",
+      "alt": "Портрет с телевизором",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "18.jpg",
+      "alt": "С цветком",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "19.jpg",
+      "alt": "В полумраке",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "20.jpg",
+      "alt": "Натюрморт с цветами",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "21.jpg",
+      "alt": "Светлый портрет",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "22.jpg",
+      "alt": "Косметика в монохроме",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "23.jpg",
+      "alt": "На мху",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "24.jpg",
+      "alt": "Роллы",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "25.jpg",
+      "alt": "В саду",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "27.jpg",
+      "alt": "Эмоции",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "28.jpg",
+      "alt": "Портрет в белом",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "29.jpg",
+      "alt": "Свет и тень",
+      "category": 0,
+      "gallery": true
+    },
+    {
+      "src": "30.jpg",
+      "alt": "Натюрморт с фруктами",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "31.jpg",
+      "alt": "Косметика",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "32.jpg",
+      "alt": "Флакон с цветами",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "33.jpg",
+      "alt": "Зелёные растения",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "34.jpg",
+      "alt": "Бирюзовая ваза",
+      "category": 1,
+      "gallery": true
+    },
+    {
+      "src": "35.jpg",
+      "alt": "Цветы на чёрном фоне",
+      "category": 1,
+      "gallery": true
+    }
+  ],
+  "deck": [
+    "0.jpg",
+    "1.jpg",
+    "26.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpg",
+    "10.jpg",
+    "11.jpg",
+    "12.jpg",
+    "13.jpg",
+    "14.jpg",
+    "15.jpg",
+    "16.jpg",
+    "17.jpg",
+    "18.jpg",
+    "19.jpg",
+    "20.jpg",
+    "21.jpg",
+    "22.jpg",
+    "23.jpg",
+    "24.jpg",
+    "25.jpg",
+    "27.jpg",
+    "28.jpg",
+    "29.jpg",
+    "30.jpg",
+    "31.jpg",
+    "32.jpg",
+    "33.jpg",
+    "34.jpg",
+    "35.jpg"
+  ]
+}

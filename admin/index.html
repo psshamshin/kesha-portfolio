@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Редактор портфолио</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f4;color:#161616;font:16px/1.45 Arial,sans-serif;--blue:#193aed}
+header,nav,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:white;position:sticky;top:0;padding:16px 4vw;z-index:2;border-bottom:1px solid #ddd}strong{font-size:22px;letter-spacing:-.05em;margin-right:auto}strong span,a{color:var(--blue)}main{max-width:1230px;padding:32px 4vw 100px;margin:auto}button,.file{cursor:pointer;border:none;background:#fff;color:inherit;padding:12px 18px;font:inherit;border-radius:28px;box-shadow:0 0 0 1px #ddd inset}button:hover,.file:hover{box-shadow:0 0 0 1px var(--blue) inset;color:var(--blue)}button:disabled{opacity:.35;cursor:default}.primary,.primary:hover{color:white;background:var(--blue);box-shadow:none}nav button.active{background:#161616;color:white}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.065em;margin:28px 0 4px}p{margin:0 0 22px;color:#565656}#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(224px,100%),1fr));gap:16px;margin-top:24px}article,.field{border-radius:18px;background:white;padding:14px;min-width:0}article img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:10px;margin-bottom:12px}article b{font-size:14px}input,textarea,select{background:#f6f6f7;color:#151515;padding:11px;width:100%;font:16px Arial;border:1px solid #dedede;border-radius:10px;margin:6px 0}textarea{resize:vertical;min-height:120px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}article label{display:block;font-size:14px}.actions{gap:6px;margin-top:10px}.actions button,.actions .file{font-size:14px;padding:9px 11px}.danger{color:#ab3022}
+#fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}.field{font-size:14px}.wide{grid-column:1/-1}
+dialog{border:none;border-radius:20px;max-width:min(490px,94vw);padding:24px}dialog::backdrop{background:#1119}#view{max-width:none;width:96vw;height:94svh;padding:10px}iframe{border:none;width:100%;height:calc(100% - 58px);margin-top:8px}#msg{color:#193aed;margin-top:14px}#error{color:#ae261d}small{font-size:14px}#publish{margin-left:auto}
+@media(max-width:650px){header{gap:6px;padding:10px}strong{width:100%;font-size:18px}button,.file{padding:10px 12px;font-size:14px}nav{gap:5px}main{padding-top:18px}#tiles{grid-template-columns:1fr}article img{max-height:42svh;object-fit:contain;background:#eee}}
+</style>
+<header><strong><span>✺</span> Редактор портфолио</strong><button id="preview">Предпросмотр</button><button id="publish" class="primary">Опубликовать</button></header>
+<main inert><nav><button>Карусель</button><button>Галерея</button><button>Тексты</button></nav>
+<h1></h1><p id="hint"></p>
+<div class="row"><button id="add" class="primary">Добавить фото</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
+<p id="msg" role="status">Загружаем портфолио…</p>
+<div id="fields"></div><div id="tiles"></div></main>
+<dialog id="view"><button id="back">Вернуться в редактор</button><iframe title="Предпросмотр портфолио"></iframe></dialog>
+<dialog id="auth"><h2>Публикация на GitHub Pages</h2><p>Все изменения и новые фото станут общедоступны. Удалённые снимки останутся в истории Git.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Kesha%20Portfolio&contents=write">Создать токен GitHub</a>. Выберите Only select repositories, затем kesha-portfolio. Для Contents укажите Read and write.</p>
+<label>Токен GitHub<input type="password" id="key" autocomplete="off" spellcheck="false"></label><p><small>Токен отправляется только в GitHub и не сохраняется.</small></p><p id="error" role="status"></p><div class="row"><button id="cancel">Отмена</button><button id="send" class="primary">Опубликовать</button></div></dialog>
+<script src="editor.js"></script></html>

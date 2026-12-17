@@ -20,7 +20,7 @@ dialog{background:#101010fa;color:white;width:100%;height:100%;max-width:none;ma
 .contacts a:hover{color:#111}
 .contacts svg{width:24px;height:24px;flex:none;transition:transform .35s}
 .contacts a:hover svg{transform:translateY(-3px)}
-</style>
+footer p{white-space:pre-line}h2,footer p,.contacts a{overflow-wrap:anywhere}</style>
 <div class="hero"><header><a class="logo" href="#"><svg class="flower" width="38" height="38" viewBox="-20 -20 40 40" fill="currentColor"></svg>Кеша</a><nav><a href="#works">Работы</a><a href="#about">Обо мне</a></nav><a class="pill" href="#about">Связаться</a></header>
 <div class="stage"><h1>Port<i>folio</i><sup>®</sup></h1></div>
 <div class="bottom"><span>Фотограф</span><button class="pill" id="mix"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-4q2-4 4-4h3m-3-3 3 3-3 3"/></svg>Перемешать</button><span>© 2026</span></div></div>
@@ -33,11 +33,23 @@ dialog{background:#101010fa;color:white;width:100%;height:100%;max-width:none;ma
 <script>
 const $=s=>document.querySelector(s),motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
 for(let i=0;i<6;i++)$('.flower').innerHTML+='<ellipse rx="4" ry="19" transform="rotate('+i*30+')"/>'
-const names={"0": "В синем свете", "1": "Портрет у окна", "3": "Чёрно-белый портрет", "4": "Среди листвы", "5": "Бокал", "6": "В отражениях", "7": "Натюрморт в сетке", "8": "В воде", "9": "Флакон и отражения", "10": "Студийный портрет", "11": "Стекло в лучах света", "12": "Портрет в очках", "13": "Косметика на розовом фоне", "14": "Розовый портрет", "15": "Портрет в чёрном", "16": "Силуэт", "17": "Портрет с телевизором", "18": "С цветком", "19": "В полумраке", "20": "Натюрморт с цветами", "21": "Светлый портрет", "22": "Косметика в монохроме", "23": "На мху", "24": "Роллы", "25": "В саду", "26": "Портрет в кожаной куртке", "27": "Эмоции", "28": "Портрет в белом", "29": "Свет и тень", "30": "Натюрморт с фруктами", "31": "Косметика", "32": "Флакон с цветами", "33": "Зелёные растения", "34": "Бирюзовая ваза", "35": "Цветы на чёрном фоне"},all=[0,1,26,3,4,...Object.keys(names).map(Number).filter(i=>i>4&&i!==26)],groups={"Все":all,"Портреты":[0, 1, 3, 4, 6, 8, 10, 12, 14, 15, 16, 17, 18, 19, 21, 23, 25, 26, 27, 28, 29],"Предметная съёмка":[5, 7, 9, 11, 13, 20, 22, 24, 30, 31, 32, 33, 34, 35]}
-let deck=all.slice(),list,index
+async function start(){
+const data=window.parent!==window && location.search==='?preview' && document.referrer.startsWith(location.origin+'/') ? parent.previewData : await fetch('portfolio.json',{cache:'no-cache'}).then(r=>r.json())
+const {text:t,photos}=data
+const selectors=['title','.logo','nav a','nav a:last-child','header .pill',null,'.bottom span','#mix','.bottom span:last-child','#works h2',null,null,null,'footer h2','footer p','footer p+p',null,null,'.contacts a:last-child','.contacts a','.contacts a:nth-child(2)','#close','#prev','#next']
+selectors.forEach((s,i)=>{if(s) $(s).lastChild.textContent=t[i]})
+const h=$('h1'),mid=Math.floor(t[5].length/2)
+h.firstChild.textContent=t[5].slice(0,mid)
+$('h1 i').textContent=t[5].slice(mid)
+if(t[5].length>9){h.style.fontSize=140/t[5].length+'cqw';$('h1 i').style.fontSize='1.1em'}
+document.querySelectorAll('.contacts a').forEach((a,i)=>a.href=i===2?'mailto:'+t[18]:t[16+i])
+const names=Object.fromEntries(photos.map(p=>[p.src,p.alt]))
+const gallery=photos.filter(p=>p.gallery)
+const groups=[gallery,...[0,1].map(n=>gallery.filter(p=>p.category===n))].map((arr,i)=>[t[10+i],arr.map(p=>p.src)])
+let deck=data.deck.slice(),list,index
 function photo(parent,id,getList){
  const b=document.createElement('button')
- b.innerHTML='<img src="'+id+'.jpg" alt="'+names[id]+'">'
+ const image=new Image();image.src=id;image.alt=names[id];b.append(image)
  if(parent.classList.contains('grid')) b.firstChild.loading='lazy'
  b.onclick=()=>{list=getList();index=list.indexOf(id);slide(0);$('dialog').showModal()}
  parent.append(b)
@@ -49,12 +61,12 @@ const cards=deck.slice(0,5).map((id,k)=>{
  $('.stage').append(c);photo(c,id,()=>deck);return c
 })
 $('#mix').onclick=()=>{
- const rest=deck.slice(5)
+ const rest=deck.length===5?deck.slice():deck.slice(5)
  for(let i=rest.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1))
   ;[rest[i],rest[j]]=[rest[j],rest[i]]
  }
- deck=rest.concat(deck.slice(0,5))
+ deck=deck.length===5?rest:rest.concat(deck.slice(0,5))
  cards.forEach((c,k)=>{
  c.replaceChildren()
  const b=photo(c,deck[k],()=>deck)
@@ -67,7 +79,8 @@ const reveal=new IntersectionObserver(entries=>{
   reveal.unobserve(entry.target)
  }
 })
-for(const [name,ids] of Object.entries(groups)){
+for(const [name,ids] of groups){
+ if(!ids.length)continue
  let b=document.createElement('button');b.textContent=name;b.className='pill'
  b.onclick=()=>{$('.active')?.classList.remove('active');b.classList.add('active');reveal.disconnect();$('.grid').replaceChildren();ids.forEach(id=>reveal.observe(photo($('.grid'),id,()=>ids)))}
  $('.filters').append(b)
@@ -75,7 +88,7 @@ for(const [name,ids] of Object.entries(groups)){
 $('.filters button').click()
 function slide(d){
  index=(index+d+list.length)%list.length
- const img=$('dialog img');img.src=list[index]+'.jpg';img.alt=names[list[index]]
+ const img=$('dialog img');img.src=list[index];img.alt=names[list[index]]
  $('dialog span').textContent=(index+1)+' / '+list.length
  if(motion())img.animate([{opacity:.3,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:300})
 }
@@ -85,4 +98,6 @@ $('dialog').onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft
 let x
 $('dialog img').ontouchstart=e=>x=e.touches[0].clientX
 $('dialog img').ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>50)slide(Math.sign(dx))}
+}
+start().catch(e=>{console.error(e);$('.stage').insertAdjacentHTML('beforeend','<p>Не удалось загрузить фотографии. Обновите страницу.</p>')})
 </script></html>
