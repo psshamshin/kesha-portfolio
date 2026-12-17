@@ -28,11 +28,14 @@ nav{display:grid;grid-template-columns:1fr 1fr 1.6fr;background:#e6e6e8;border-r
 .target{outline:3px solid var(--blue);background:#e8edff}
 .floatPhoto{position:fixed;pointer-events:none;width:94px;height:116px;object-fit:cover;z-index:10;box-shadow:0 8px 32px #0004;border-radius:10px;border:3px solid white;transform:translate(-50%,-74%) rotate(5deg)}
 @media(max-width:650px){#tiles.compact{grid-template-columns:repeat(3,1fr);gap:6px}#tiles.compact article{padding:4px}#tiles.compact b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tiles.compact .grip{display:none}}
+#hint{font-size:15px;max-width:70ch;line-height:1.55;margin:6px 0 20px}
+#add::before{content:"＋";margin-right:7px}
+@media(max-width:500px){#add{width:100%}}
 </style>
 <header><strong><span>✺</span> Редактор портфолио</strong><button id="preview">Предпросмотр</button><button id="publish" class="primary">Опубликовать</button><button id="logout">Выйти</button></header>
 <main inert><nav><button data-tab="0">Карусель</button><button data-tab="2">Тексты</button><button data-tab="1">Галерея портфолио</button></nav>
 <h1></h1><p id="hint"></p>
-<div class="row"><button id="add" class="primary">Добавить фото</button><button id="sort" aria-pressed="false">Компактный вид</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
+<div class="row"><button id="add" class="primary">Загрузить фото в карусель</button><button id="sort" aria-pressed="false">Компактный вид</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
 <p id="msg" role="status">Загружаем портфолио…</p>
 <div id="fields"></div><div id="tiles"></div></main>
 <dialog id="view"><button id="back">Вернуться в редактор</button><iframe title="Предпросмотр портфолио"></iframe></dialog>

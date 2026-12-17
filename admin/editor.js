@@ -39,7 +39,16 @@ function picker(replace){
     const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9))
     const src=crypto.randomUUID()+'.jpg'
     uploads.set(src,{blob,url:URL.createObjectURL(blob)})
-    if(replace){
+    if(replace && replace.gallery && data.deck.includes(replace.src)){
+     const old=replace.src
+     if(tab){
+      data.photos.push({...replace,gallery:false})
+      replace.src=src
+     }else{
+      data.photos.push({...replace,src,gallery:false})
+      data.deck=data.deck.map(id=>id===old?src:id)
+     }
+    }else if(replace){
      data.deck=data.deck.map(id=>id===replace.src?src:id)
      replace.src=src
     }else{
@@ -75,26 +84,19 @@ function tile(p,i,total){
  shot.onpointerdown=e=>beginDrag(e,shot,img,id,i)
  el('b',a,(i+1)+' / '+total+(!tab&&i<5?(i===2?' · Центр':' · Обложка'):''))
  const desc=el('input',a);desc.value=p.alt;desc.setAttribute('aria-label','Описание фото');desc.oninput=()=>{p.alt=desc.value;change()}
- const cat=el('select',a);cat.setAttribute('aria-label','Категория')
- data.text.slice(11,13).forEach(n=>el('option',cat,n))
- cat.selectedIndex=p.category;cat.onchange=()=>{p.category=cat.selectedIndex;change()}
- const label=el('label',a),box=el('input',label);box.type='checkbox'
- label.append(tab?' В карусели':' В галерее')
- box.checked=tab?data.deck.includes(id):p.gallery
- box.onchange=()=>{
-  if(tab)data.deck=box.checked?[...data.deck,id]:data.deck.filter(x=>x!==id)
-  else p.gallery=box.checked
-  change()
+ if(tab){
+  const cat=el('select',a);cat.setAttribute('aria-label','Категория')
+  data.text.slice(11,13).forEach(n=>el('option',cat,n))
+  cat.selectedIndex=p.category;cat.onchange=()=>{p.category=cat.selectedIndex;change()}
  }
  const row=el('div',a);row.className='actions'
  function button(name,fn){const b=el('button',row,name);b.onclick=fn;return b}
- button('Раньше',()=>move(id,-1)).disabled=!i
- button('Позже',()=>move(id,1)).disabled=i===total-1
  if(!tab&&i>=5)button('В центр',()=>move(id,2-i))
  if(tab&&i)button('В начало',()=>move(id,-i))
- button('Заменить',()=>{
-  if(!p.gallery||!data.deck.includes(id)||confirm('Заменить фото и в карусели, и в галерее? Чтобы изменить только один раздел, сначала снимите галочку у второго.'))picker(p)
+ if(tab&&!data.deck.includes(id))button('В карусель',()=>{
+  data.deck.push(id);change();render()
  })
+ button('Заменить',()=>picker(p))
  button('Убрать',()=>{
   const shared=p.gallery&&data.deck.includes(id)
   if(!shared&&!confirm('Убрать фотографию с сайта? До публикации можно отменить все правки.'))return
@@ -109,7 +111,12 @@ function render(){
  $('#fields').replaceChildren();$('#tiles').replaceChildren();$('#msg').textContent=''
  $('#sort').hidden=$('#add').hidden=tab===2
  $('h1').textContent=['Карусель','Галерея портфолио','Тексты и контакты'][tab]
- $('#hint').textContent=['Перетаскивайте фото за ⠿ или прямо за снимок в компактном виде. Первые пять видны на главной, третий — в центре. Перемешиваются только кадры этой вкладки.','Тяните за ⠿ или за фото в компактном виде. Порядок галереи не влияет на карусель. Отметьте «В карусели», чтобы добавить туда снимок.','Все поля обязательны. Проверьте длинные надписи в предпросмотре.'][tab]
+ $('#add').textContent=tab?'Загрузить фото в галерею':'Загрузить фото в карусель'
+ $('#hint').textContent=[
+  'Веер фото на первом экране сайта. Сначала видны первые пять кадров, третий — в центре. Остальные появляются при перемешивании.',
+  'Сетка работ под обложкой в разделе «'+data.text[9]+'». Здесь вы задаёте порядок фото и категории для фильтров. В карусель снимки попадают только по кнопке «В карусель».',
+  'Здесь вы меняете подписи на обложке, меню и заголовки галереи, а также рассказ о себе и контакты внизу сайта.'
+ ][tab]
  if(tab===2){
   data.text.forEach((value,i)=>{
    const long=i===14||i===15
