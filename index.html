@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кеша — фотограф</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--blue:#193aed}body{margin:0;background:#f8f8f6;color:#111;font:16px Arial,sans-serif;letter-spacing:-.03em}a,button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:none;padding:0}header,.bottom,nav,.logo,.pill,footer{display:flex;align-items:center;justify-content:space-between}header,.bottom{padding:0 4vw;width:100%}header{height:96px}.logo{gap:10px;font-size:22px;font-weight:bold;letter-spacing:-.06em}svg{display:block}.flower{color:var(--blue);transition:transform 1s}.logo:hover svg{transform:rotate(180deg)}nav{gap:36px;position:absolute;left:50%;transform:translateX(-50%)}a:hover{color:var(--blue)}.pill{gap:10px;padding:14px 24px;border:1px solid;border-radius:50px;transition:.35s}.hero{height:max(700px,100svh);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.stage{width:min(100vw,135svh);min-width:820px;position:relative;align-self:center;aspect-ratio:1.88;flex:none;container-type:inline-size}
+h1{margin:0;text-align:center;color:var(--blue);font:bold 17cqw/.95 Arial;letter-spacing:-.095em;padding-right:2cqw}i{font:italic 18.7cqw/.85 'Times New Roman';letter-spacing:-.09em;margin-left:.03em}sup{font:normal 3cqw Arial;vertical-align:top;display:inline-block;margin:1.7cqw 0 0 1.3cqw}
+.card{position:absolute;width:21.6%;aspect-ratio:.774;top:31%;left:39.2%;transform:translate(calc(var(--i)*77%),calc(var(--j)*1.75cqw)) rotate(calc(var(--i)*9deg));animation:fan 1.35s cubic-bezier(.2,.8,.2,1) both;z-index:calc(4 - var(--j))}
+@keyframes fan{from{transform:translateY(40%) rotate(-7deg);opacity:0}}
+.card button{display:block;width:100%;height:100%;background:white;padding:.65cqw;border-radius:.65cqw;box-shadow:0 3px 6px #0001,0 12px 30px #0002;transition:transform .55s cubic-bezier(.2,.85,.25,1)}img{display:block;width:100%;height:100%;object-fit:cover;border-radius:.25cqw}
+@media(hover:hover){.card:hover{z-index:10}.card:hover button{transform:translateY(-9%) scale(1.06) rotate(calc(var(--i)*-5deg))}}
+.bottom{padding-bottom:4vh}.bottom span{width:24%;font-size:14px}.bottom span:last-child{text-align:right}#mix{background:#121212;color:white;border:none;padding:17px 26px}.pill:hover,#mix:hover,.filters .active{background:var(--blue);color:white;border-color:var(--blue)}
+section,footer{padding:7vw 4vw}section{background:#101010;color:white}h2{font-size:clamp(48px,7vw,130px);letter-spacing:-.075em;margin:0 0 30px;line-height:1}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}.filters button{padding:10px 18px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.grid button{aspect-ratio:4/5;overflow:hidden;border-radius:8px;animation:show .65s both;animation-play-state:paused}.grid img{transition:.7s}.grid button:hover img{transform:scale(1.06)}@keyframes show{from{opacity:0;transform:translateY(24px)}}
+footer{align-items:flex-start;gap:3vw}footer div{max-width:560px}p{font-size:clamp(20px,2.1vw,36px);line-height:1.24;margin:0 0 32px}footer a{color:var(--blue);font-size:clamp(22px,3vw,54px);letter-spacing:-.05em}small{display:block;margin-top:30px;color:#666}
+dialog{background:#101010fa;color:white;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:5vh 0}dialog[open]{display:grid;justify-items:center;align-content:center;gap:14px}dialog img{height:78svh;object-fit:contain;max-width:96vw}dialog button{padding:12px}#close{position:absolute;top:0;right:2vw}body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){.hero{height:max(610px,94svh)}.stage{min-width:0;width:118vw;aspect-ratio:1.15}h1{font-size:19cqw}i{font-size:21cqw}.card{width:34%;left:33%;top:30%;transform:translate(calc(var(--i)*53%),calc(var(--j)*3cqw)) rotate(calc(var(--i)*10deg))}.card button{padding:1cqw}.bottom{flex-direction:column;gap:20px}.bottom span{width:auto}.bottom span:last-child{display:none}header{height:78px}.logo{font-size:18px;gap:5px}.flower{width:28px}nav{top:80px;font-size:14px;gap:24px;white-space:nowrap;z-index:11}header{margin-bottom:36px}header .pill{padding:10px 15px;font-size:14px}.grid{grid-template-columns:1fr 1fr}.filters button{padding:9px 12px}footer{display:block}section,footer{padding-block:58px}}
+@media(max-width:850px) and (min-width:540px){.stage{width:min(110vw,70svh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<div class="hero"><header><a class="logo" href="#"><svg class="flower" width="38" height="38" viewBox="-20 -20 40 40" fill="currentColor"></svg>Кеша</a><nav><a href="#works">Работы</a><a href="#about">Обо мне</a></nav><a class="pill" href="#about">Связаться</a></header>
+<div class="stage"><h1>Port<i>folio</i><sup>®</sup></h1></div>
+<div class="bottom"><span>Фотограф · Москва</span><button class="pill" id="mix"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-4q2-4 4-4h3m-3-3 3 3-3 3"/></svg>Перемешать</button><span>© 2026</span></div></div>
+<section id="works"><h2>Избранное</h2><div class="filters"></div><div class="grid"></div></section>
+<footer id="about"><h2>Обо мне</h2><div><p>Я Кеша, фотограф из Москвы. Снимаю портреты и занимаюсь предметной фотографией.</p><p>Чтобы договориться о съёмке, напишите, что вы задумали и когда хотите встретиться.</p><a href="mailto:kesha@example.com">kesha@example.com</a><small>Город и почта для примера</small></div></footer>
+<dialog aria-label="Просмотр фотографий"><button id="close">Закрыть ×</button><img><div><button id="prev">Назад</button> <span></span> <button id="next">Далее</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
+for(let i=0;i<6;i++)$('.flower').innerHTML+='<ellipse rx="4" ry="19" transform="rotate('+i*30+')"/>'
+const names=["В синем свете", "Портрет у окна", "Золотой свет", "Чёрно-белый портрет", "Среди листвы", "Бокал", "В отражениях", "Натюрморт в сетке", "В воде", "Флакон и отражения", "Студийный портрет", "Стекло в лучах света", "Портрет в очках", "Косметика на розовом фоне", "Розовый портрет", "Портрет в чёрном", "Силуэт", "Портрет с телевизором", "С цветком", "В полумраке", "Натюрморт с цветами", "Светлый портрет", "Косметика в монохроме", "На мху", "Роллы", "В саду", "Портрет в кожаной куртке", "Эмоции", "Портрет в белом", "Свет и тень", "Натюрморт с фруктами", "Косметика", "Флакон с цветами", "Зелёные растения", "Бирюзовая ваза", "Цветы на чёрном фоне"],all=names.map((_,i)=>i),groups={"Все":all,"Портреты":[0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 15, 16, 17, 18, 19, 21, 23, 25, 26, 27, 28, 29],"Предметная съёмка":[5, 7, 9, 11, 13, 20, 22, 24, 30, 31, 32, 33, 34, 35]}
+let deck=all.slice(),list,index
+function photo(parent,id,getList){
+ const b=document.createElement('button')
+ b.innerHTML='<img src="'+id+'.jpg" alt="'+names[id]+'">'
+ if(parent.classList.contains('grid')) b.firstChild.loading='lazy'
+ b.onclick=()=>{list=getList();index=list.indexOf(id);slide(0);$('dialog').showModal()}
+ parent.append(b)
+ return b
+}
+const cards=deck.slice(0,5).map((id,k)=>{
+ let c=document.createElement('div'),i=k-2
+ c.className='card';c.style.cssText='--i:'+i+';--j:'+i*i
+ $('.stage').append(c);photo(c,id,()=>deck);return c
+})
+$('#mix').onclick=()=>{
+ const rest=deck.slice(5)
+ for(let i=rest.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[rest[i],rest[j]]=[rest[j],rest[i]]
+ }
+ deck=rest.concat(deck.slice(0,5))
+ cards.forEach((c,k)=>{
+ c.replaceChildren()
+ const b=photo(c,deck[k],()=>deck)
+ if(motion())b.animate([{opacity:0,transform:'translateY(28%) rotate(-12deg)'},{opacity:1,transform:'none'}],{duration:620,delay:55*k,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})
+ })
+}
+const reveal=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  entry.target.style.animationPlayState='running'
+  reveal.unobserve(entry.target)
+ }
+})
+for(const [name,ids] of Object.entries(groups)){
+ let b=document.createElement('button');b.textContent=name;b.className='pill'
+ b.onclick=()=>{$('.active')?.classList.remove('active');b.classList.add('active');reveal.disconnect();$('.grid').replaceChildren();ids.forEach(id=>reveal.observe(photo($('.grid'),id,()=>ids)))}
+ $('.filters').append(b)
+}
+$('.filters button').click()
+function slide(d){
+ index=(index+d+list.length)%list.length
+ const img=$('dialog img');img.src=list[index]+'.jpg';img.alt=names[list[index]]
+ $('dialog span').textContent=(index+1)+' / '+list.length
+ if(motion())img.animate([{opacity:.3,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:300})
+}
+$('#close').onclick=()=>$('dialog').close()
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1)
+$('dialog').onkeydown=e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)}
+let x
+$('dialog img').ontouchstart=e=>x=e.touches[0].clientX
+$('dialog img').ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>50)slide(Math.sign(dx))}
+</script></html>
