@@ -33,8 +33,19 @@ footer p{white-space:pre-line}h2,footer p,.contacts a{overflow-wrap:anywhere}</s
 <script>
 const $=s=>document.querySelector(s),motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches
 for(let i=0;i<6;i++)$('.flower').innerHTML+='<ellipse rx="4" ry="19" transform="rotate('+i*30+')"/>'
+const api='https://kesha-photo-data-183.urbangrouse8.chatgpt.site'
+async function loadPortfolio(){
+ try{
+  const result=await fetch(api+'/data',{cache:'no-store',signal:AbortSignal.timeout(6000)}).then(r=>r.json())
+  if(result.data)return result.data
+ }catch{}
+ return fetch('portfolio.json',{cache:'no-cache'}).then(r=>r.json())
+}
+function photoUrl(src){
+ return /^[a-f0-9-]{36}\.jpg$/.test(src)?api+'/photo/'+src:src
+}
 async function start(){
-const data=window.parent!==window && location.search==='?preview' && document.referrer.startsWith(location.origin+'/') ? parent.previewData : await fetch('portfolio.json',{cache:'no-cache'}).then(r=>r.json())
+const data=window.parent!==window && location.search==='?preview' && document.referrer.startsWith(location.origin+'/') ? parent.previewData : await loadPortfolio()
 const {text:t,photos}=data
 const selectors=['title','.logo','nav a','nav a:last-child','header .pill',null,'.bottom span','#mix','.bottom span:last-child','#works h2',null,null,null,'footer h2','footer p','footer p+p',null,null,'.contacts a:last-child','.contacts a','.contacts a:nth-child(2)','#close','#prev','#next']
 selectors.forEach((s,i)=>{if(s) $(s).lastChild.textContent=t[i]})
@@ -49,7 +60,7 @@ const groups=[gallery,...[0,1].map(n=>gallery.filter(p=>p.category===n))].map((a
 let deck=data.deck.slice(),list,index
 function photo(parent,id,getList){
  const b=document.createElement('button')
- const image=new Image();image.src=id;image.alt=names[id];b.append(image)
+ const image=new Image();image.src=photoUrl(id);image.alt=names[id];b.append(image)
  if(parent.classList.contains('grid')) b.firstChild.loading='lazy'
  b.onclick=()=>{list=getList();index=list.indexOf(id);slide(0);$('dialog').showModal()}
  parent.append(b)
@@ -88,7 +99,7 @@ for(const [name,ids] of groups){
 $('.filters button').click()
 function slide(d){
  index=(index+d+list.length)%list.length
- const img=$('dialog img');img.src=list[index];img.alt=names[list[index]]
+ const img=$('dialog img');img.src=photoUrl(list[index]);img.alt=names[list[index]]
  $('dialog span').textContent=(index+1)+' / '+list.length
  if(motion())img.animate([{opacity:.3,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:300})
 }

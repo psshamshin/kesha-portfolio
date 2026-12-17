@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://kesha-photo-data-183.urbangrouse8.chatgpt.site; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Редактор портфолио</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5f4;color:#161616;font:16px/1.45 Arial,sans-serif;--blue:#193aed}
@@ -8,15 +8,18 @@ h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.065em;margin:28px 0 4px}p{mar
 #fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}.field{font-size:14px}.wide{grid-column:1/-1}
 dialog{border:none;border-radius:20px;max-width:min(490px,94vw);padding:24px}dialog::backdrop{background:#1119}#view{max-width:none;width:96vw;height:94svh;padding:10px}iframe{border:none;width:100%;height:calc(100% - 58px);margin-top:8px}#msg{color:#193aed;margin-top:14px}#error{color:#ae261d}small{font-size:14px}#publish{margin-left:auto}
 @media(max-width:650px){header{gap:6px;padding:10px}strong{width:100%;font-size:18px}button,.file{padding:10px 12px;font-size:14px}nav{gap:5px}main{padding-top:18px}#tiles{grid-template-columns:1fr}article img{max-height:42svh;object-fit:contain;background:#eee}}
+#auth{width:min(410px,92vw);padding:32px}#auth::backdrop{background:#f2f3fa}#login button{width:100%}#login input{margin-bottom:18px}
+nav{display:grid;grid-template-columns:1fr 1fr 1.6fr;background:#e6e6e8;border-radius:20px;padding:5px;gap:4px}nav button{background:transparent;box-shadow:none;border-radius:16px;height:100%;padding:12px 4px}nav button.active{background:var(--blue)}@media(max-width:500px){header button{font-size:13px;padding:10px 8px}nav button{font-size:13px}}
 </style>
-<header><strong><span>✺</span> Редактор портфолио</strong><button id="preview">Предпросмотр</button><button id="publish" class="primary">Опубликовать</button></header>
-<main inert><nav><button>Карусель</button><button>Галерея</button><button>Тексты</button></nav>
+<header><strong><span>✺</span> Редактор портфолио</strong><button id="preview">Предпросмотр</button><button id="publish" class="primary">Опубликовать</button><button id="logout">Выйти</button></header>
+<main inert><nav><button data-tab="0">Карусель</button><button data-tab="2">Тексты</button><button data-tab="1">Галерея портфолио</button></nav>
 <h1></h1><p id="hint"></p>
 <div class="row"><button id="add" class="primary">Добавить фото</button><button id="reset">Отменить все правки</button><small id="state"></small></div>
 <p id="msg" role="status">Загружаем портфолио…</p>
 <div id="fields"></div><div id="tiles"></div></main>
 <dialog id="view"><button id="back">Вернуться в редактор</button><iframe title="Предпросмотр портфолио"></iframe></dialog>
-<dialog id="auth"><h2>Публикация на GitHub Pages</h2><p>Все изменения и новые фото станут общедоступны. Удалённые снимки останутся в истории Git.</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Kesha%20Portfolio&contents=write">Создать токен GitHub</a>. Выберите Only select repositories, затем kesha-portfolio. Для Contents укажите Read and write.</p>
-<label>Токен GitHub<input type="password" id="key" autocomplete="off" spellcheck="false"></label><p><small>Токен отправляется только в GitHub и не сохраняется.</small></p><p id="error" role="status"></p><div class="row"><button id="cancel">Отмена</button><button id="send" class="primary">Опубликовать</button></div></dialog>
+<dialog id="auth"><form id="login"><strong><span>✺</span> Кеша</strong><h2>Вход в редактор</h2>
+<label>Логин<input required name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Пароль<input required type="password" name="password" autocomplete="current-password"></label>
+<p id="error" role="status"></p><button id="send" class="primary">Войти</button></form></dialog>
 <script src="editor.js"></script></html>

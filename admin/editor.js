@@ -67,7 +67,7 @@ function move(id,delta){
 }
 function tile(p,i,total){
  const a=el('article',$('#tiles')),id=p.src
- const img=el('img',a);img.loading='lazy';img.src=uploads.get(id)?.url||'../'+id;img.alt=p.alt
+ const img=el('img',a);img.loading='lazy';img.src=uploads.get(id)?.url||photoURL(id);img.alt=p.alt
  el('b',a,(i+1)+' / '+total+(!tab&&i<5?(i===2?' · Центр':' · Обложка'):''))
  const desc=el('input',a);desc.value=p.alt;desc.setAttribute('aria-label','Описание фото');desc.oninput=()=>{p.alt=desc.value;change()}
  const cat=el('select',a);cat.setAttribute('aria-label','Категория')
@@ -100,10 +100,10 @@ function tile(p,i,total){
  }).className='danger'
 }
 function render(){
- document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',i===tab);b.onclick=()=>{tab=i;render()}})
+ document.querySelectorAll('nav button').forEach(b=>{const i=Number(b.dataset.tab);b.classList.toggle('active',i===tab);b.onclick=()=>{tab=i;render()}})
  $('#fields').replaceChildren();$('#tiles').replaceChildren();$('#msg').textContent=''
  $('#add').hidden=tab===2
- $('h1').textContent=['Карусель','Галерея','Тексты и контакты'][tab]
+ $('h1').textContent=['Карусель','Галерея портфолио','Тексты и контакты'][tab]
  $('#hint').textContent=['Первые пять снимков видны при открытии сайта. Третий — в центре. Остальные участвуют в перемешивании.','Меняйте порядок и категорию снимков. Галочка добавляет фото в карусель. Кнопка «Убрать» снимает его только с галереи.','Все поля обязательны. Проверьте длинные надписи в предпросмотре.'][tab]
  if(tab===2){
   data.text.forEach((value,i)=>{
@@ -141,62 +141,64 @@ $('#back').onclick=()=>$('#view').close()
 $('#view').onclose=()=>$('iframe').src='about:blank'
 window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}}
 $('#publish').disabled=true
-$('#publish').onclick=()=>{if(valid()){$('#error').textContent='';$('#auth').showModal()}}
-$('#cancel').onclick=()=>$('#auth').close()
-$('#auth').oncancel=e=>{if(busy)e.preventDefault()}
-$('#auth').onclose=()=>$('#key').value=''
-fetch('../portfolio.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- base=d;reset();$('main').inert=false
-}).catch(()=>$('#msg').textContent='Не удалось загрузить данные. Обновите страницу.')
-async function publish(token){
- const stale='На GitHub уже есть новые правки. Сравните их в отдельной вкладке и обновите редактор.'
- async function api(path,body,method=body?'POST':'GET'){
-  const r=await fetch('https://api.github.com/repos/psshamshin/kesha-portfolio/git/'+path,{
-   method,cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-   body:body?JSON.stringify(body):undefined
-  })
-  if(!r.ok)throw Error([401,403,404].includes(r.status)?'Проверьте токен и доступ Contents к репозиторию.':r.status===409||r.status===422?stale:'Ошибка GitHub '+r.status)
-  return r.json()
+const api='https://kesha-photo-data-183.urbangrouse8.chatgpt.site'
+let session='',version=''
+const photoURL=id=>id.length>30?api+'/photo/'+id:'../'+id
+async function request(path,payload){
+ const binary=payload instanceof Blob
+ const headers={}
+ if(session)headers.Authorization='Bearer '+session
+ if(payload)headers['Content-Type']=binary?'image/jpeg':'application/json'
+ const r=await fetch(api+path,{method:payload?'POST':'GET',headers,body:binary?payload:JSON.stringify(payload),cache:'no-store',redirect:'error'})
+ if(!r.ok){
+  if(r.status===401&&path!=='/login'){
+   session=''
+   $('#auth').showModal()
+   $('#error').textContent='Сеанс завершён. Войдите снова и повторите публикацию.'
+  }
+  throw Error(({401:'Проверьте логин и пароль.',409:'Сайт уже изменился. Откройте свежую версию в другой вкладке и сравните правки.',429:'Слишком много попыток. Попробуйте через 10 минут.',413:'Файл слишком большой.'})[r.status]||'Не удалось выполнить запрос. Попробуйте ещё раз.')
  }
- const ref=await api('ref/heads/main')
- const head=await api('commits/'+ref.object.sha)
- const current=await api('trees/'+head.tree.sha)
- const file=current.tree.find(f=>f.path==='portfolio.json')
- if(!file)throw Error(stale)
- const remote=await api('blobs/'+file.sha)
- const saved=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(remote.content),c=>c.charCodeAt(0))))
- if(JSON.stringify(saved)!==JSON.stringify(base))throw Error(stale)
- const tree=[{path:'portfolio.json',mode:'100644',type:'blob',content:JSON.stringify(data,null,2)+'\n'}]
- for(const p of data.photos){
-  const u=uploads.get(p.src)
-  if(!u)continue
-  const content=await new Promise((resolve,reject)=>{
-   const reader=new FileReader()
-   reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(u.blob)
-  })
-  const blob=await api('blobs',{content,encoding:'base64'})
-  tree.push({path:p.src,mode:'100644',type:'blob',sha:blob.sha})
- }
- for(const p of base.photos){
-  if(/^[a-z0-9-]+\.jpg$/.test(p.src)&&!data.photos.some(x=>x.src===p.src))tree.push({path:p.src,mode:'100644',type:'blob',sha:null})
- }
- const next=await api('trees',{base_tree:head.tree.sha,tree})
- const commit=await api('commits',{message:'Update portfolio from editor',parents:[head.sha],tree:next.sha})
- await api('refs/heads/main',{sha:commit.sha,force:false},'PATCH')
+ return r.json()
 }
-$('#send').onclick=async()=>{
- const token=$('#key').value.trim()
- if(!token){$('#error').textContent='Введите токен GitHub.';return}
- $('#key').value=''
- busy=true;$('#send').disabled=$('#cancel').disabled=true
- $('#error').textContent='Сохраняем изменения…'
+$('#auth').oncancel=e=>e.preventDefault()
+$('#auth').showModal()
+$('#login').onsubmit=async e=>{
+ e.preventDefault();$('#send').disabled=true;$('#error').textContent='Проверяем…'
  try{
-  await publish(token)
-  base=structuredClone(data);dirty=false
-  $('#publish').disabled=true;$('#state').textContent='Сохранено в GitHub'
-  $('#auth').close()
-  $('#msg').textContent='Изменения отправлены. GitHub Pages обновится после сборки. '
+  const result=await request('/login',Object.fromEntries(new FormData(e.target)))
+  session=result.token
+  if(!base){
+   const state=await request('/data')
+   version=state.version
+   base=state.data||await fetch('../portfolio.json',{cache:'no-store'}).then(r=>r.json())
+   reset()
+  }
+  e.target.reset();$('#auth').close();$('main').inert=false
+ }catch(e){$('#error').textContent=e.message}
+ finally{$('#send').disabled=false}
+}
+$('#logout').onclick=async()=>{
+ if(dirty&&!confirm('Выйти без сохранения правок?'))return
+ dirty=false
+ try{await request('/logout',{})}finally{location.reload()}
+}
+$('#publish').onclick=async()=>{
+ if(!valid()||!confirm('Опубликовать изменения на сайте?'))return
+ busy=true;$('main').inert=true;$('header').inert=true
+ $('#publish').textContent='Публикуем…'
+ try{
+  const next=structuredClone(data)
+  for(const p of next.photos){
+   const u=uploads.get(p.src)
+   if(!u)continue
+   if(!u.remote)u.remote=(await request('/photo',u.blob)).src
+   next.deck=next.deck.map(id=>id===p.src?u.remote:id)
+   p.src=u.remote
+  }
+  const state=await request('/save',{version,data:next})
+  version=state.version;base=next;reset()
+  $('#msg').textContent='Изменения опубликованы. '
   const link=el('a',$('#msg'),'Открыть сайт');link.href='../';link.target='_blank'
- }catch(e){$('#error').textContent=e.message||'Не удалось сохранить. Проверьте соединение.'}
- finally{busy=false;$('#send').disabled=$('#cancel').disabled=false}
+ }catch(e){$('#msg').textContent=e.message;if(session)alert(e.message)}
+ finally{busy=false;$('main').inert=false;$('header').inert=false;$('#publish').textContent='Опубликовать'}
 }
